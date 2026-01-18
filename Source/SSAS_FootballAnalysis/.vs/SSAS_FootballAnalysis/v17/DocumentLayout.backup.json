@@ -1,0 +1,40 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Asus\\Downloads\\OLAP_\u0110\u1EB7ng Tr\u1EA7n Ch\u01B0\u01A1ng\\SSAS\\SSAS_FootballAnalysis\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A71352DC-843A-45EE-B03F-3C97F5CD5DE0}|SSAS_FootballAnalysis\\SSAS_FootballAnalysis.dwproj|C:\\Users\\Asus\\Downloads\\OLAP_\u0110\u1EB7ng Tr\u1EA7n Ch\u01B0\u01A1ng\\SSAS\\SSAS_FootballAnalysis\\SSAS_FootballAnalysis\\Football Analysis.cube||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design",
+      "RelativeMoniker": "D:0:0:{A71352DC-843A-45EE-B03F-3C97F5CD5DE0}|SSAS_FootballAnalysis\\SSAS_FootballAnalysis.dwproj|solutionrelative:SSAS_FootballAnalysis\\Football Analysis.cube||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Football Analysis.cube [Design]",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\OLAP_\u0110\u1EB7ng Tr\u1EA7n Ch\u01B0\u01A1ng\\SSAS\\SSAS_FootballAnalysis\\SSAS_FootballAnalysis\\Football Analysis.cube",
+              "RelativeDocumentMoniker": "SSAS_FootballAnalysis\\Football Analysis.cube",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\OLAP_\u0110\u1EB7ng Tr\u1EA7n Ch\u01B0\u01A1ng\\SSAS\\SSAS_FootballAnalysis\\SSAS_FootballAnalysis\\Football Analysis.cube [Design]*",
+              "RelativeToolTip": "SSAS_FootballAnalysis\\Football Analysis.cube [Design]*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2024-11-21T15:57:08.385Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

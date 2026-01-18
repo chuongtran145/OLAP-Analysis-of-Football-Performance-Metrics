@@ -1,0 +1,82 @@
+﻿<DeploymentSnapshot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0">
+  <Target>
+    <Database>SSAS_FootballAnalysis</Database>
+    <Server>TRCHUONG145\MSSQLSERVERTEST</Server>
+    <ConnectionString>Data Source=TRCHUONG145\MSSQLSERVERTEST;Timeout=0</ConnectionString>
+  </Target>
+  <Options>
+    <TransactionalDeployment>false</TransactionalDeployment>
+    <PartitionDeployment>DeployPartitions</PartitionDeployment>
+    <RoleDeployment>DeployRolesRetainMembers</RoleDeployment>
+    <ProcessingOption>Default</ProcessingOption>
+    <OutputScript></OutputScript>
+    <ImpactAnalysisFile></ImpactAnalysisFile>
+    <ConfigurationSettingsDeployment>Deploy</ConfigurationSettingsDeployment>
+    <OptimizationSettingsDeployment>Deploy</OptimizationSettingsDeployment>
+    <WriteBackTableCreation>UseExisting</WriteBackTableCreation>
+  </Options>
+  <Snapshot>
+    <ObjectSnapshots>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.RelationalDataSource</Type>
+        <TimeStamp>lfqUHZHXGSzLKVMnHrfBO2fV3UQ=11/21/2024 10:56:34 PM11/21/2024 10:56:34 PM</TimeStamp>
+        <ID>
+          <String>Football Analysis</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.DataSourceView</Type>
+        <TimeStamp>ITfeXRby4IXsfT5CNhH+ptGJFIY=11/21/2024 10:56:51 PM11/21/2024 10:56:51 PM</TimeStamp>
+        <ID>
+          <String>Football Analysis</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>NvzopPZ0NiKkj/spvSSFlbjUoIk=11/21/2024 11:02:10 PM11/21/2024 10:57:08 PM</TimeStamp>
+        <ID>
+          <String>DIM Date</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>hOR+YUuUf2RjK3BrrjxzrD8h9bI=11/21/2024 11:00:01 PM11/21/2024 10:57:08 PM</TimeStamp>
+        <ID>
+          <String>DIM Games</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>llWc3+E786NHnjZM7qxF7KIflmE=11/21/2024 11:00:01 PM11/21/2024 10:57:08 PM</TimeStamp>
+        <ID>
+          <String>DIM Players</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>B1JHc3k/P/oboFVZhm3eiiZ5q+0=11/21/2024 11:00:01 PM11/21/2024 10:57:08 PM</TimeStamp>
+        <ID>
+          <String>DIM Clubs</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Cube</Type>
+        <TimeStamp>sehgAdB+kpy1TcA3+L+VSo4VTm8=11/24/2024 3:35:59 PM11/21/2024 10:57:08 PMMljbneeaOGl4+RMlLb5CyMMjWKE=11/21/2024 11:02:10 PM11/21/2024 10:57:08 PM</TimeStamp>
+        <ID>
+          <String>Football Analysis</String>
+        </ID>
+      </ObjectSnapshot>
+    </ObjectSnapshots>
+    <DatabaseSnapshot>
+      <Type>Microsoft.AnalysisServices.Database</Type>
+      <TimeStamp>rfghSAjUDo0UrZEMOuS549Nf8As=11/21/2024 10:55:53 PM11/21/2024 10:55:53 PM</TimeStamp>
+      <ID>
+        <String>SSAS_FootballAnalysis</String>
+      </ID>
+    </DatabaseSnapshot>
+    <Granularity>Coarse</Granularity>
+  </Snapshot>
+  <AssemblyLocations />
+  <ProcessingComplete>true</ProcessingComplete>
+  <LastDeployed>2024-11-24T08:36:01.94Z</LastDeployed>
+</DeploymentSnapshot>

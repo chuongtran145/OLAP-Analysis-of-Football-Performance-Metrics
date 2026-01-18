@@ -1,0 +1,567 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="cfdb4d60-de28-4c15-894d-19d3556a835e" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Football Analysis</ID>
+  <Name>Football Analysis</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="20" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-1869" scrolltop="-1174" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="18669" y="17568" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DIM_Games" left="20" top="6053" logicalid="10" controlid="1" masterid="0" hint1="0" hint2="0" width="3471" height="2307" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00008f0d000003090000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DIM_Games" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DIM_Date" left="11466" top="6053" logicalid="11" controlid="2" masterid="0" hint1="0" hint2="0" width="3000" height="2307" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b000003090000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DIM_Date" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DIM_Clubs" left="5722" top="0" logicalid="12" controlid="3" masterid="0" hint1="0" hint2="0" width="3514" height="2307" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000ba0d000003090000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DIM_Clubs" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="FACT_Football" left="5891" top="4707" logicalid="13" controlid="4" masterid="0" hint1="0" hint2="0" width="3175" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000670c000088130000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_FACT_Football" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DIM_Players" left="5447" top="12107" logicalid="14" controlid="5" masterid="0" hint1="0" hint2="0" width="4064" height="2667" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000e00f00006b0a0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DIM_Players" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="3191" top="6807" logicalid="15" controlid="6" masterid="0" hint1="0" hint2="0" width="3000" height="799" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FACT_GAMES]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="4" sourceattachpoint="13" destattachpoint="18" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="3491" y="7206" />
+              <point x="4691" y="7206" />
+              <point x="4691" y="7207" />
+              <point x="5891" y="7207" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="8766" top="6807" logicalid="16" controlid="7" masterid="0" hint1="0" hint2="0" width="3000" height="799" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FACT_DATE]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="4" sourceattachpoint="12" destattachpoint="19" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="11466" y="7206" />
+              <point x="10266" y="7206" />
+              <point x="10266" y="7207" />
+              <point x="9066" y="7207" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="7080" top="1808" logicalid="17" controlid="8" masterid="0" hint1="0" hint2="0" width="799" height="3199" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FACT_CLUBS]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="4" sourceattachpoint="7" destattachpoint="4" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="7479" y="2307" />
+              <point x="7479" y="3507" />
+              <point x="7478" y="3507" />
+              <point x="7478" y="4707" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="7080" top="9407" logicalid="18" controlid="9" masterid="0" hint1="0" hint2="0" width="799" height="3200" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FACT_PLAYERS]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="5" destid="4" sourceattachpoint="6" destattachpoint="5" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="7479" y="12107" />
+              <point x="7479" y="10907" />
+              <point x="7478" y="10907" />
+              <point x="7478" y="9707" />
+            </connector>
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-1869</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-1174</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Dimensions>
+    <Dimension dwd:design-time-name="76f18662-b975-47ef-ac57-fa302ff8d7ef">
+      <ID>DIM Date</ID>
+      <Name>DIM Date</Name>
+      <DimensionID>DIM Date</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="7592ab92-9390-4902-b2d2-fd15886d9293">
+          <AttributeID>Date Id</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="675bbb85-17db-4cfb-9be9-1e485a7419ae">
+          <AttributeID>Day</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="ceafc111-3144-44f6-9cd4-9c85c8dcfdaf">
+          <AttributeID>Month</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="ee96d864-25be-4218-ba60-ea4b1009cfd7">
+          <AttributeID>Year</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="8c996e63-848d-4b2f-b72c-472c5a13ac25">
+          <HierarchyID>Hierarchy</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="03b7ffb7-dc91-43e2-883a-a671b5a6465e">
+      <ID>DIM Games</ID>
+      <Name>DIM Games</Name>
+      <DimensionID>DIM Games</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="12f90e91-0f4c-45e8-a574-1ad8d5811f32">
+          <AttributeID>Game Id</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="02cb9edd-5d0c-4698-a4fb-e8e34dcad6a9">
+          <AttributeID>Game Information</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="7ca33ee8-9855-46a8-93bd-5da19a4e4e5f">
+          <AttributeID>Game Stadium</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="01d2a1d9-8e21-40eb-8be3-712760ac3bc5">
+          <AttributeID>Season</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="be9b7964-a66b-4dc6-8e69-628de9e398eb">
+      <ID>DIM Players</ID>
+      <Name>DIM Players</Name>
+      <DimensionID>DIM Players</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="79fb4df6-92b8-4fab-a25d-25a2cfc32477">
+          <AttributeID>Player Id</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="13c7509a-dc39-46f9-a1a3-446d3f021dbf">
+          <AttributeID>Player Name</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="1ea5208d-9fcc-4c86-a872-8cffd39099cd">
+          <AttributeID>Country Of Citizenship</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="fa951a0c-56f8-4d18-a05d-7eb7ea653c37">
+          <AttributeID>Position</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="91483cda-b519-4271-ad31-ee6b03245051">
+          <AttributeID>Year Of Birth</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="c8f57d25-e12c-43e4-b7d3-81da89fd2ef6">
+      <ID>DIM Clubs</ID>
+      <Name>DIM Clubs</Name>
+      <DimensionID>DIM Clubs</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="91e2875a-f29e-4e46-ab05-db7917fc7e53">
+          <AttributeID>Club Id</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="313f7b9b-7784-40cc-8fe0-e19f8ce2fac0">
+          <AttributeID>Club Name</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6c5f4700-d97a-4bc4-ae0f-80226cfaa06a">
+          <AttributeID>Stadium Name</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="77a74111-f616-49b2-a10c-bbe1bc67ee59">
+          <AttributeID>Competition Name</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+  </Dimensions>
+  <MeasureGroups>
+    <MeasureGroup dwd:design-time-name="96bacf75-0669-468e-94e4-dcaabb9de645">
+      <ID>FACT Football</ID>
+      <Name>FACT Football</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="81a179c6-d354-48dc-8767-a4b9ce7ff126">
+          <ID>Attendance</ID>
+          <Name>Attendance</Name>
+          <Source dwd:design-time-name="0aad1a3e-29bc-4cd5-814c-3544594cf897">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="e136cd41-877e-4307-b872-09628ef70e4f">
+              <TableID>dbo_FACT_Football</TableID>
+              <ColumnID>attendance</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="ae1eb008-8be1-45a6-b5c5-e9fa2a6ff3a7">
+          <ID>Yellow Cards</ID>
+          <Name>Yellow Cards</Name>
+          <Source dwd:design-time-name="3dc3ce4a-d254-41eb-93d6-3188036e5bad">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="0447ca19-364c-4dec-8fa5-6c46bbb2f61f">
+              <TableID>dbo_FACT_Football</TableID>
+              <ColumnID>yellow_cards</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="5b8621c6-7098-4ba7-9735-3e75281875c4">
+          <ID>Red Cards</ID>
+          <Name>Red Cards</Name>
+          <Source dwd:design-time-name="6747649b-35a2-45fc-a03a-82d2f109d236">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="2ce1e1ed-85fe-49a9-9804-eb8d6cf659ee">
+              <TableID>dbo_FACT_Football</TableID>
+              <ColumnID>red_cards</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="e6aeb98f-0392-423a-a2ef-56e714f56023">
+          <ID>Goals</ID>
+          <Name>Goals</Name>
+          <Source dwd:design-time-name="831c54df-f5f0-4658-a42d-2b4f8805d2c7">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="1dbd1fcf-89e3-4d16-aada-f5c0126c574c">
+              <TableID>dbo_FACT_Football</TableID>
+              <ColumnID>goals</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="556ed242-80bc-4301-8727-ee8a3c3e36c1">
+          <ID>Assists</ID>
+          <Name>Assists</Name>
+          <Source dwd:design-time-name="120c0447-1aff-46b9-86d4-a62764af1f70">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="7b6e7fa6-8b72-4cd1-8fe2-fb26ea647f2b">
+              <TableID>dbo_FACT_Football</TableID>
+              <ColumnID>assists</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="c9256df2-cfce-4164-809c-b715f26b04f3">
+          <ID>Minutes Played</ID>
+          <Name>Minutes Played</Name>
+          <Source dwd:design-time-name="1dc99873-2847-4bb8-8e0e-e33fb52802b3">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="fa7d337c-910d-4cd5-bdf4-53d25cb60a53">
+              <TableID>dbo_FACT_Football</TableID>
+              <ColumnID>minutes_played</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="ba466bd3-e071-42bb-9fc5-6d44c9bf397c">
+          <ID>Height In Cm</ID>
+          <Name>Height In Cm</Name>
+          <Source dwd:design-time-name="be8d19eb-5c09-4369-934d-11ba1b0c0df2">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="ab8e65c3-0ef8-49b6-879a-cb4fb6bea536">
+              <TableID>dbo_FACT_Football</TableID>
+              <ColumnID>height_in_cm</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="a65f21bc-abb3-4f70-8699-97e5af67609d">
+          <ID>Transfer Value</ID>
+          <Name>Transfer Value</Name>
+          <Source dwd:design-time-name="84f59b77-2c93-40b7-b32a-88fe614cf750">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="559ee030-ac91-40ff-9c71-7b14eafeb54f">
+              <TableID>dbo_FACT_Football</TableID>
+              <ColumnID>transfer_value</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="8ea1a1ea-5139-43f7-b297-c8af9722fe63">
+          <ID>FACT Football Count</ID>
+          <Name>FACT Football Count</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="c934b712-f1dd-442d-925a-e46c4297ddd7">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="f14e66d2-e3e7-46ab-aac4-2e8fbee95bc4">
+              <TableID>dbo_FACT_Football</TableID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="36afc441-c05a-4b2e-94e7-cd9fd3bfca48">
+          <ID>Maximum Attendance</ID>
+          <Name>Maximum Attendance</Name>
+          <AggregateFunction>Max</AggregateFunction>
+          <Source dwd:design-time-name="b5a9e340-6a25-4ee5-8877-8ac1553adf0f">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="60082bf3-971d-4f06-ac52-86f861c383dd">
+              <TableID>dbo_FACT_Football</TableID>
+              <ColumnID>attendance</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="86526719-a1f3-49fa-bceb-e059a96c0e78">
+          <CubeDimensionID>DIM Date</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="2880950f-6cc1-4813-b968-e399005845de">
+              <AttributeID>Date Id</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="c45e452c-e0de-4f47-8630-e220d99d6954">
+                  <DataType>Date</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="f0c37a89-588d-446a-95b2-129709fed2ac">
+                    <TableID>dbo_FACT_Football</TableID>
+                    <ColumnID>date_id</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="9841c762-1c7c-49ee-8521-1c976ffedc28">
+          <CubeDimensionID>DIM Games</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="70806904-03d9-4507-b657-56c9c597c510">
+              <AttributeID>Game Id</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="08a667fc-0e82-40db-ad91-0d380e24e738">
+                  <DataType>Integer</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="9f524806-7c45-44b3-a62e-bbe7fb655a93">
+                    <TableID>dbo_FACT_Football</TableID>
+                    <ColumnID>game_id</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="0a0fa0e4-f95a-47ff-9b16-a7f031280fbc">
+          <CubeDimensionID>DIM Players</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="f95b3bbc-2a82-4859-9b8f-80620fc28a76">
+              <AttributeID>Player Id</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="d18c4f4f-39e1-4977-af1d-c2e50c2341f6">
+                  <DataType>Integer</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="366f7bca-7226-4611-a177-7646cfec09e6">
+                    <TableID>dbo_FACT_Football</TableID>
+                    <ColumnID>player_id</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="e446883b-d540-47e1-8dbf-8e6e1020c33c">
+          <CubeDimensionID>DIM Clubs</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="9a93fed1-f013-41c7-bfe3-ad7ba88987f1">
+              <AttributeID>Club Id</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="88ef09e2-0b5e-4cdb-abed-4a67c3f59759">
+                  <DataType>Integer</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="56d9e1a5-fae8-4b39-ae6f-10d077e22911">
+                    <TableID>dbo_FACT_Football</TableID>
+                    <ColumnID>club_id</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+  </MeasureGroups>
+  <Source dwd:design-time-name="24230153-9c86-4398-93e7-dcc54f3823b6">
+    <DataSourceViewID>Football Analysis</DataSourceViewID>
+  </Source>
+  <MdxScripts>
+    <MdxScript dwd:design-time-name="ef4f04e8-684c-4711-9079-aad431ef6b4a">
+      <ID>MdxScript</ID>
+      <Name>MdxScript</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <Commands>
+        <Command>
+          <Text>/*
+The CALCULATE command controls the aggregation of leaf cells in the cube.
+If the CALCULATE command is deleted or modified, the data within the cube is affected.
+You should edit this command only if you manually specify how the cube is aggregated.
+*/
+CALCULATE; 
+CREATE MEMBER CURRENTCUBE.[Measures].[Players Scored Count]
+ AS DISTINCTCOUNT(FILTER([DIM Players].[Player Name].[Player Name].MEMBERS, [Measures].[Goals] &gt; 0)), 
+VISIBLE = 1  ; 
+CREATE DYNAMIC SET CURRENTCUBE.[Cau1]
+ AS FILTER([DIM Players].[Year Of Birth].[Year Of Birth].MEMBERS, [DIM Players].[Year Of Birth].CurrentMember.Name &gt;= "2000" AND [DIM Players].[Year Of Birth].CurrentMember.Name &lt;= "2008") ; 
+CREATE MEMBER CURRENTCUBE.[Measures].[No Cards Players Count]
+ AS DISTINCTCOUNT(FILTER([DIM Players].[Player Name].[Player Name].MEMBERS, [Measures].[Minutes Played] &gt; 0 AND [Measures].[Yellow Cards] = 0 AND [Measures].[Red Cards] = 0)), 
+VISIBLE = 1  ;     
+CREATE DYNAMIC SET CURRENTCUBE.[Cau3]
+ AS TOPCOUNT([DIM Players].[Player Name].[Player Name].MEMBERS, 10, [Measures].[Minutes Played]);   
+CREATE MEMBER CURRENTCUBE.[Measures].[Total Contributions]
+ AS [Measures].[Goals] + [Measures].[Assists], 
+VISIBLE = 1;   
+CREATE MEMBER CURRENTCUBE.[Measures].[Max Contributions]
+ AS MAX(EXISTING [DIM Players].[Player Name].[Player Name].MEMBERS, [Measures].[Total Contributions]), 
+VISIBLE = 1;   
+CREATE MEMBER CURRENTCUBE.[Measures].[Top Player Name]
+ AS TOPCOUNT(FILTER([DIM Players].[Player Name].[Player Name].MEMBERS, [Measures].[Total Contributions] = [Measures].[Max Contributions]), 1, [Measures].[Total Contributions]).ITEM(0).NAME, 
+VISIBLE = 1;   
+CREATE DYNAMIC SET CURRENTCUBE.[Cau4]
+ AS TOPCOUNT([DIM Clubs].[Club Name].[Club Name].MEMBERS, 20, [Measures].[Max Contributions]); 
+CREATE DYNAMIC SET CURRENTCUBE.[Cau5]
+ AS TOPCOUNT ([DIM Clubs].[Club Name].CHILDREN, 1, [Measures].[Goals]) ;     
+CREATE MEMBER CURRENTCUBE.[Measures].[Avg Height]
+ AS [Measures].[Height In Cm] / [Measures].[FACT Football Count], 
+VISIBLE = 1;     
+CREATE DYNAMIC SET CURRENTCUBE.[Cau6]
+ AS TOPCOUNT([DIM Clubs].[Club Name].[Club Name].MEMBERS, 5, [Measures].[Avg Height]);     
+CREATE MEMBER CURRENTCUBE.[Measures].[Player Count]
+ AS DISTINCTCOUNT(EXISTING [DIM Players].[Player Id].[Player Id].MEMBERS), 
+VISIBLE = 1;     
+CREATE DYNAMIC SET CURRENTCUBE.[Cau8]
+ AS TOPCOUNT([DIM Clubs].[Club Name].[Club Name].MEMBERS, 20, [Measures].[Minutes Played]);     
+CREATE DYNAMIC SET CURRENTCUBE.[Cau9]
+ AS TOPCOUNT([DIM Games].[Game Information].[Game Information].MEMBERS, 10, [Measures].[Maximum Attendance]);     
+CREATE MEMBER CURRENTCUBE.[Measures].[Total Transfer Value]
+ AS SUM([DIM Players].[Player Name].[Player Name].MEMBERS, [Measures].[Transfer Value]), 
+VISIBLE = 1;     
+CREATE DYNAMIC SET CURRENTCUBE.[Cau10]
+ AS TOPCOUNT([DIM Clubs].[Club Name].[Club Name].MEMBERS, 20, [Measures].[Total Transfer Value]);    
+CREATE MEMBER CURRENTCUBE.[Measures].[Players Over 40M]
+ AS SUM( FILTER( [DIM Players].[Player Name].[Player Name].MEMBERS, [Measures].[Transfer Value] &gt;= 40000000 ), 1), 
+VISIBLE = 1;    
+CREATE DYNAMIC SET CURRENTCUBE.[Cau11]
+ AS TOPCOUNT(ORDER([DIM Clubs].[Club Name].[Club Name].MEMBERS, [Measures].[Players Over 40M], DESC), 20, [Measures].[Players Over 40M]);    
+CREATE MEMBER CURRENTCUBE.[Measures].[Scoring Players Count]
+ AS COUNT(FILTER([DIM Players].[Player Id].[Player Id].MEMBERS, [Measures].[Goals] &gt; 0)), 
+VISIBLE = 1;    
+CREATE DYNAMIC SET CURRENTCUBE.[Cau13]
+ AS TOPCOUNT([DIM Clubs].[Club Name].[Club Name].MEMBERS, 5, [Measures].[Scoring Players Count]);    
+CREATE MEMBER CURRENTCUBE.[Measures].[Total Cards]
+ AS MAX ({[Measures].[Yellow Cards],[Measures].[Red Cards]}, [Measures].[Yellow Cards] + [Measures].[Red Cards]), 
+VISIBLE = 1;    
+CREATE DYNAMIC SET CURRENTCUBE.[Cau14]
+ AS TOPCOUNT([DIM Games].[Game Information].[Game Information].MEMBERS, 5, [Measures].[Total Cards]);    
+CREATE MEMBER CURRENTCUBE.[Measures].[Avg Minutes Played]
+ AS [Measures].[Minutes Played] / [Measures].[FACT Football Count], 
+VISIBLE = 1;    
+CREATE DYNAMIC SET CURRENTCUBE.[Cau15]
+ AS TOPCOUNT([DIM Players].[Player Name].[Player Name].MEMBERS, 20, [Measures].[Avg Minutes Played]); </Text>
+        </Command>
+      </Commands>
+    </MdxScript>
+  </MdxScripts>
+</Cube>

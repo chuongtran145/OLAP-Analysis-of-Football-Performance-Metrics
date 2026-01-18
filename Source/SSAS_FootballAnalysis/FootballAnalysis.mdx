@@ -1,0 +1,306 @@
+--Câu 1:  Cho biết số lượng cầu thủ ghi bàn sinh sau năm 2000 là tiền đạo ở mùa giải 2023/2024.
+
+WITH 
+    MEMBER [Measures].[Players Scored Count] AS
+        DISTINCTCOUNT(
+			FILTER(
+				[DIM Players].[Player Name].[Player Name].MEMBERS,
+				[Measures].[Goals] > 0
+			)
+        )
+SELECT
+	[Measures].[Players Scored Count] ON COLUMNS,
+	FILTER(
+		[DIM Players].[Year Of Birth].[Year Of Birth].MEMBERS,
+		[DIM Players].[Year Of Birth].CurrentMember.Name >= "2000" AND 
+        	[DIM Players].[Year Of Birth].CurrentMember.Name <= "2008" 
+	) ON ROWS
+FROM [Football Analysis]
+WHERE (
+    [DIM Games].[Season].&[2023/2024],
+    [DIM Players].[Position].&[Attack]
+)
+
+
+--Câu 2: Cho biết số lượng cầu thủ đã ra sân thi đấu nhưng không nhận bất kì thẻ phạt nào của 5 giải đấu trong giai đoạn 2022 - 2024.
+
+WITH 
+    MEMBER [Measures].[No Cards Players Count] AS
+        DISTINCTCOUNT(
+            FILTER(
+                [DIM Players].[Player Name].[Player Name].MEMBERS,
+				[Measures].[Minutes Played] > 0 AND
+                [Measures].[Yellow Cards] = 0 AND [Measures].[Red Cards] = 0 
+            )
+        )
+SELECT
+    {[Measures].[No Cards Players Count]} ON COLUMNS,
+	[DIM Clubs].[Competition Name].[Competition Name].MEMBERS ON ROWS
+FROM [Football Analysis]
+WHERE [DIM Date].[Year].&[2022]:[DIM Date].[Year].&[2024]
+
+
+--Câu 3: Xác định top 10 cầu thủ có quốc tịch Tây Ban Nha có số phút thi đấu nhiều nhất tại 5 giải đấu vào mùa 2021/2022.
+
+SELECT 
+    [Measures].[Minutes Played] ON COLUMNS,
+	TOPCOUNT(
+		[DIM Players].[Player Name].[Player Name].MEMBERS,
+		10,
+		[Measures].[Minutes Played]
+	)ON ROWS
+FROM [Football Analysis]
+WHERE (
+	[DIM Players].[Country Of Citizenship].&[Spain],
+	[DIM Games].[Season].&[2021/2022]
+)
+
+
+--Câu 4: Tìm cầu thủ có tổng bàn thắng và và kiến tạo nhiều nhất của từng câu lạc bộ tại England League 2023/2024, liệt kê top 20 câu lạc bộ đó.
+
+WITH 
+    MEMBER [Measures].[Total Contributions] AS
+        [Measures].[Goals] + [Measures].[Assists]
+    MEMBER [Measures].[Max Contributions] AS
+        MAX(
+            EXISTING [DIM Players].[Player Name].[Player Name].MEMBERS,
+            [Measures].[Total Contributions]
+        )
+    MEMBER [Measures].[Top Player Name] AS
+        TOPCOUNT(
+            FILTER(
+                [DIM Players].[Player Name].[Player Name].MEMBERS,
+                [Measures].[Total Contributions] = [Measures].[Max Contributions]
+            ),
+            1,
+            [Measures].[Total Contributions]
+        ).ITEM(0).NAME
+SELECT 
+    {[Measures].[Top Player Name], [Measures].[Max Contributions]} ON COLUMNS,
+    TOPCOUNT(
+        [DIM Clubs].[Club Name].[Club Name].MEMBERS,
+        20,
+        [Measures].[Max Contributions]
+    ) ON ROWS
+FROM [Football Analysis]
+WHERE (
+    [DIM Clubs].[Competition Name].&[England League],
+    [DIM Games].[Season].&[2023/2024]
+)
+
+
+--Câu 5: Cho biết câu lạc bộ ghi nhận nhiều người ghi bàn nhất England League. Trong câu lạc bộ này, liệt kê thông số bàn thắng của toàn bộ cầu thủ.
+
+SELECT
+	NON EMPTY [Measures].[Goals] ON COLUMNS,
+	NON EMPTY {[DIM Players].[Player Name].CHILDREN * [DIM Clubs].[Club Name].CHILDREN} ON ROWS
+	FROM (
+		SELECT [DIM Players].[Player Name].CHILDREN ON COLUMNS
+		FROM (
+			SELECT (
+				TOPCOUNT (
+					[DIM Clubs].[Club Name].CHILDREN, 
+					1, 
+					[Measures].[Goals]
+				)
+			) ON COLUMNS
+			FROM [Football Analysis]
+		)
+	)
+WHERE (
+	[DIM Clubs].[Competition Name].&[England League],
+	[DIM Games].[Season].&[2023/2024]
+)
+
+
+--Câu 6: Cho biết top 5 câu lạc bộ có chiều cao trung bình cầu thủ cao nhất tại Germany League mùa giải 2020/2021.
+
+WITH 
+    MEMBER [Measures].[Avg Height] AS
+        [Measures].[Height In Cm] / [Measures].[FACT Football Count]
+SELECT
+	[Measures].[Avg Height] ON COLUMNS,
+	TOPCOUNT(
+		[DIM Clubs].[Club Name].[Club Name].MEMBERS,
+		5,
+		[Measures].[Avg Height]) ON ROWS
+FROM [Football Analysis]
+WHERE (
+    [DIM Clubs].[Competition Name].&[Germany League],
+    [DIM Games].[Season].&[2020/2021]
+)
+
+
+--Câu 7: Thống kê số lượng cầu thủ theo từng quốc gia thi đấu ở France league ở mùa giải 2023/2024.
+
+WITH 
+    MEMBER [Measures].[Player Count] AS
+        DISTINCTCOUNT(
+            EXISTING [DIM Players].[Player Id].[Player Id].MEMBERS
+        )
+SELECT 
+    [Measures].[Player Count] ON COLUMNS,
+    [DIM Players].[Country Of Citizenship].[Country Of Citizenship].MEMBERS ON ROWS
+FROM [Football Analysis]
+WHERE (
+    [DIM Games].[Season].&[2023/2024],
+    [DIM Clubs].[Competition Name].&[France League]
+)
+
+
+--Câu 8: Thống kê 20 câu lạc bộ tạo cơ hội cho các cầu thủ sinh sau năm 2004 thi đấu nhiều nhất ở mùa giải này.
+
+SELECT
+	[Measures].[Minutes Played] ON COLUMNS,
+	TOPCOUNT(
+		[DIM Clubs].[Club Name].[Club Name].MEMBERS,
+		20,
+		[Measures].[Minutes Played]
+	) ON ROWS
+FROM [Football Analysis]
+WHERE(
+	[DIM Games].[Season].&[2024/2025],
+	[DIM Players].[Year Of Birth].&[2004]:[DIM Players].[Year Of Birth].&[2008]
+)
+
+
+--Câu 9: Top 10 trận đấu của Real Madrid có lượng khán giả đến sân đông nhất trong mùa giải 2021/2022.
+
+SELECT 
+    [Measures].[Maximum Attendance] ON COLUMNS,
+    TOPCOUNT(
+        [DIM Games].[Game Information].[Game Information].MEMBERS,    
+        10,
+        [Measures].[Maximum Attendance]
+    ) ON ROWS
+FROM [Football Analysis]
+WHERE (
+    [DIM Clubs].[Club Name].&[Real Madrid Club de Fútbol],
+    [DIM Games].[Game Stadium].&[Santiago Bernabéu],
+    [DIM Date].[Year].&[2021]:[DIM Date].[Year].&[2023]
+)
+
+
+--Câu 10: Liệt kê 20 đội có giá trị chuyển nhượng cao nhất ở thời điểm hiện tại.
+
+WITH 
+    MEMBER [Measures].[Total Transfer Value] AS
+        SUM(
+            [DIM Players].[Player Name].[Player Name].MEMBERS,
+            [Measures].[Transfer Value]
+        )
+SELECT 
+    [Measures].[Total Transfer Value] ON COLUMNS,
+    TOPCOUNT(
+        [DIM Clubs].[Club Name].[Club Name].MEMBERS,
+        20,
+        [Measures].[Total Transfer Value]
+    ) ON ROWS
+FROM [Football Analysis]
+WHERE [DIM Games].[Season].&[2024/2025]
+
+
+--Câu 11: Liệt kê số lượng cầu thủ có giá trị chuyển nhượng trên 40000000 của các đội ở mùa giải hiện tại.
+
+WITH 
+    MEMBER [Measures].[Players Over 40M] AS
+		SUM(
+            		FILTER(
+                		[DIM Players].[Player Name].[Player Name].MEMBERS,
+                		[Measures].[Transfer Value] >= 40000000 
+            		),
+            	1
+        	)
+SELECT 
+    [Measures].[Players Over 40M] ON COLUMNS,
+    TOPCOUNT(
+    	ORDER(
+        	[DIM Clubs].[Club Name].[Club Name].MEMBERS,
+        	[Measures].[Players Over 40M], DESC
+    	),
+	20,
+ 	[Measures].[Players Over 40M]
+    )ON ROWS
+FROM [Football Analysis]
+WHERE [DIM Games].[Season].&[2024/2025]
+
+
+--Câu 12: Thống kê theo tháng, năm số lượng bàn thắng được ghi ở cả 5 giải đấu.
+
+SELECT
+	[Measures].[Goals] ON COLUMNS,
+	NON EMPTY {
+		DrillDownLevel(
+			DrillDownLevel(
+				[DIM Date].[YMD]))
+	} ON ROWS
+FROM [Football Analysis]
+
+
+--Câu 13: Top 5 câu lạc bộ có nhiều cầu thủ ghi bàn nhất giai đoạn 2023/2024 tại Italy League.
+
+WITH
+    MEMBER [Measures].[Scoring Players Count] AS
+        COUNT(
+            FILTER(
+                [DIM Players].[Player Id].[Player Id].MEMBERS,
+                [Measures].[Goals] > 0 
+            )
+        )
+
+SELECT 
+    [Measures].[Scoring Players Count] ON COLUMNS,
+    TOPCOUNT(
+        [DIM Clubs].[Club Name].[Club Name].MEMBERS,
+        5,
+        [Measures].[Scoring Players Count]
+    ) ON ROWS
+FROM [Football Analysis]
+WHERE (
+    [DIM Clubs].[Competition Name].&[Italy League],
+    [DIM Games].[Season].&[2023/2024]
+)
+
+
+--Câu 14: Xác định 5  trận đấu có nhiều thẻ phạt nhất tại Italy League giai đoạn 2022-2024.
+
+WITH 
+    MEMBER [Measures].[Total Cards] AS 
+        MAX (
+			{[Measures].[Yellow Cards],[Measures].[Red Cards]},
+			[Measures].[Yellow Cards] + [Measures].[Red Cards]
+		)
+SELECT 
+    [Measures].[Total Cards] ON COLUMNS,
+    TOPCOUNT(
+        [DIM Games].[Game Information].[Game Information].MEMBERS,
+        5,
+        [Measures].[Total Cards]
+    ) ON ROWS
+FROM [Football Analysis]
+WHERE (
+    [DIM Clubs].[Competition Name].&[Italy League],
+    [DIM Date].[Year].&[2022]:[DIM Date].[Year].&[2024]
+)
+
+
+--Câu 15: Thống kê thời gian thi đấu trung bình trong 1 trận đấu của các cầu thủ Arsenal trong mùa giải 2023/2024.
+
+WITH 
+    MEMBER [Measures].[Avg Minutes Played] AS
+		[Measures].[Minutes Played] / [Measures].[FACT Football Count]
+SELECT 
+    [Measures].[Avg Minutes Played] ON COLUMNS,
+    TOPCOUNT(
+        [DIM Players].[Player Name].[Player Name].MEMBERS,
+        20,
+        [Measures].[Avg Minutes Played]
+    ) ON ROWS
+FROM [Football Analysis]
+WHERE (
+    [DIM Clubs].[Club Name].&[Arsenal Football Club],
+    [DIM Games].[Season].&[2023/2024]
+)
+
+
+

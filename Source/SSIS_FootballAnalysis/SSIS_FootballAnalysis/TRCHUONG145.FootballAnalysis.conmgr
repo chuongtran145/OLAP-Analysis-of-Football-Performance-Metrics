@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="TRCHUONG145.FootballAnalysis"
+  DTS:DTSID="{64867DA1-6910-4A66-B766-EA07C841264B}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=TRCHUONG145;Initial Catalog=FootballAnalysis;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-SSIS_FootballAnalysis-{64867DA1-6910-4A66-B766-EA07C841264B}TRCHUONG145.FootballAnalysis;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

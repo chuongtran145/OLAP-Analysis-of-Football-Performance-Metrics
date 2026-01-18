@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35327.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{D2ABAB84-BF74-430A-B69E-9DC6D40DDA17}") = "SSAS_FootballAnalysis", "SSAS_FootballAnalysis\SSAS_FootballAnalysis.dwproj", "{A71352DC-843A-45EE-B03F-3C97F5CD5DE0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A71352DC-843A-45EE-B03F-3C97F5CD5DE0}.Development|Default.ActiveCfg = Development
+		{A71352DC-843A-45EE-B03F-3C97F5CD5DE0}.Development|Default.Build.0 = Development
+		{A71352DC-843A-45EE-B03F-3C97F5CD5DE0}.Development|Default.Deploy.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {895CB819-BD4B-4A95-9349-037664945C29}
+	EndGlobalSection
+EndGlobal
